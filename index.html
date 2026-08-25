@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🎳 Strike Zone — Classroom Bowling!</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +13,7 @@
   --surface: rgba(255,255,255,0.05);
   --border: rgba(255,255,255,0.09);
   --white: #f0f0ff;
-  --muted: rgba(240,240,255,0.45);
+  --muted: rgba(240,240,255,0.65);
   --accent: #7c3aed;
   --accent2: #ec4899;
   --gold: #fbbf24;
@@ -65,6 +65,21 @@ body::before {
 .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
 .btn:active { transform: scale(0.97); }
 .btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+.btn:focus-visible,
+.btn-outline:focus-visible,
+.pin-btn:focus-visible,
+.back-link:focus-visible,
+.hof-close:focus-visible,
+.p-remove:focus-visible,
+.pm-del:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Respect user preference to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .confetti-piece { display: none !important; }
+}
 .btn-outline {
   background: transparent;
   border: 2px solid var(--border);
@@ -160,12 +175,12 @@ header {
 .grade-card:active { transform: scale(0.97); }
 .grade-card .emoji { font-size: 1.8rem; display: block; margin-bottom: 5px; }
 .grade-card .name { font-family: 'Fredoka One', cursive; font-size: 0.85rem; margin-bottom: 3px; }
-.grade-card .desc { font-size: 0.6rem; color: var(--muted); line-height: 1.3; margin-bottom: 6px; }
+.grade-card .desc { font-size: 0.75rem; color: var(--muted); line-height: 1.3; margin-bottom: 6px; }
 .grade-card .badge {
   display: inline-block;
   padding: 2px 8px;
   border-radius: 20px;
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -175,9 +190,12 @@ header {
 .setup-title { font-family: 'Fredoka One', cursive; font-size: 1.4rem; }
 .emoji-grid {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 6px;
   margin-bottom: 16px;
+}
+@media (min-width: 480px) {
+  .emoji-grid { grid-template-columns: repeat(8, 1fr); }
 }
 .emoji-btn {
   aspect-ratio: 1;
@@ -224,6 +242,8 @@ header {
 .mode-card .mode-emoji { font-size: 2rem; display: block; margin-bottom: 8px; }
 .mode-card .mode-name { font-family: 'Fredoka One', cursive; font-size: 0.95rem; margin-bottom: 4px; }
 .mode-card .mode-desc { font-size: 0.7rem; color: var(--muted); line-height: 1.3; }
+/* Mode cards as buttons — reset button defaults while keeping existing styles */
+button.mode-card { width: 100%; font-family: 'Nunito', sans-serif; border: none; color: var(--white); }
 
 /* ===== PLAYER LIST ===== */
 .player-row {
@@ -240,6 +260,7 @@ header {
 .player-row .p-remove {
   background: none; border: none; color: var(--muted); cursor: pointer;
   font-size: 1rem; padding: 4px 8px; border-radius: 6px;
+  min-height: 44px; min-width: 44px;
 }
 .player-row .p-remove:hover { color: var(--red); background: rgba(239,68,68,0.1); }
 
@@ -271,7 +292,7 @@ header {
   color: white;
 }
 .turn-banner .turn-score .score-label {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: rgba(255,255,255,0.65);
   text-transform: uppercase;
   letter-spacing: 0.07em;
@@ -288,7 +309,7 @@ header {
 }
 .stat-icon { font-size: 1.1rem; margin-bottom: 2px; }
 .stat-val { font-family: 'Fredoka One', cursive; font-size: 1.15rem; }
-.stat-label { font-size: 0.58rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 
 /* Pin entry grid */
 .pin-grid {
@@ -366,7 +387,7 @@ header {
 }
 .frame-box.current { border-color: var(--accent); background: rgba(124,58,237,0.08); }
 .frame-box.done { border-color: rgba(16,185,129,0.25); background: rgba(16,185,129,0.04); }
-.frame-num { font-size: 0.5rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; }
+.frame-num { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; }
 .throw-boxes { display: flex; justify-content: center; gap: 2px; margin-bottom: 2px; }
 .throw-box {
   width: 18px; height: 18px;
@@ -383,26 +404,6 @@ header {
 .throw-box.spare { background: linear-gradient(135deg, var(--blue), #1d4ed8); border: none; color: white; }
 .frame-score { font-family: 'Fredoka One', cursive; font-size: 0.8rem; color: var(--gold); }
 
-/* Yes/No buttons for kindergarten */
-.yn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.yn-btn {
-  padding: 24px 10px;
-  border-radius: 14px;
-  border: 2.5px solid var(--border);
-  background: rgba(255,255,255,0.05);
-  color: var(--white);
-  font-family: 'Fredoka One', cursive;
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: all 0.2s;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.yn-btn span { font-size: 2.4rem; }
-.yn-btn:hover { border-color: var(--accent); background: rgba(255,255,255,0.08); transform: scale(1.03); }
-.yn-btn:active { transform: scale(0.97); }
 
 /* Game over */
 .gameover-card {
@@ -424,7 +425,7 @@ header {
 .podium-emoji { font-size: 1.6rem; }
 .podium-name { font-family: 'Fredoka One', cursive; font-size: 0.8rem; margin: 4px 0; }
 .podium-score { font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: var(--gold); }
-.podium-rank { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.podium-rank { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
 
 /* All results table */
 .results-table { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
@@ -569,9 +570,12 @@ header {
 .td-action:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
 .td-action .td-icon { font-size: 1.4rem; margin-bottom: 4px; }
 .td-action .td-label { font-size: 0.75rem; font-weight: 800; }
-.td-action .td-desc { font-size: 0.58rem; color: var(--muted); margin-top: 2px; }
+.td-action .td-desc { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 .td-action.danger { border-color: rgba(239,68,68,0.3); }
 .td-action.danger:hover { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.5); }
+/* Teacher action buttons — reset button defaults while keeping existing styles */
+button.td-action { width: 100%; font-family: 'Nunito', sans-serif; border: 1px solid var(--border); color: var(--white); text-align: center; }
+button.td-action.danger { border-color: rgba(239,68,68,0.3); }
 
 /* Player management table */
 .player-mgmt-row {
@@ -589,6 +593,7 @@ header {
 .player-mgmt-row .pm-del {
   background: none; border: none; color: var(--muted); cursor: pointer;
   font-size: 0.85rem; padding: 4px 8px; border-radius: 6px;
+  min-height: 44px; min-width: 44px;
 }
 .player-mgmt-row .pm-del:hover { color: var(--red); background: rgba(239,68,68,0.1); }
 
@@ -627,8 +632,58 @@ header {
   opacity: 0.35;
 }
 .badge-emoji { font-size: 1.6rem; display: block; margin-bottom: 4px; }
-.badge-name { font-size: 0.6rem; font-weight: 800; color: var(--white); line-height: 1.2; }
-.badge-desc { font-size: 0.5rem; color: var(--muted); line-height: 1.2; margin-top: 2px; }
+.badge-name { font-size: 0.75rem; font-weight: 800; color: var(--white); line-height: 1.2; }
+.badge-desc { font-size: 0.65rem; color: var(--muted); line-height: 1.2; margin-top: 2px; }
+
+/* Badge gallery screen */
+.badge-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.badge-item-full {
+  text-align: center;
+  padding: 14px 8px 10px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  transition: all 0.25s;
+  position: relative;
+}
+.badge-item-full.earned {
+  background: rgba(251,191,36,0.1);
+  border-color: rgba(251,191,36,0.3);
+  box-shadow: 0 0 18px rgba(251,191,36,0.12);
+}
+.badge-item-full .big-emoji { font-size: 2rem; display: block; margin-bottom: 6px; }
+.badge-item-full .bg-name { font-size: 0.72rem; font-weight: 800; color: var(--white); line-height: 1.2; }
+.badge-item-full .bg-how { font-size: 0.6rem; color: var(--muted); line-height: 1.3; margin-top: 4px; }
+.badge-earned-check {
+  position: absolute;
+  top: 6px; right: 6px;
+  font-size: 0.55rem;
+  background: var(--gold);
+  color: #000;
+  border-radius: 999px;
+  padding: 1px 5px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+.badge-name-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--white);
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  margin-bottom: 8px;
+}
+.badge-name-input:focus { border-color: rgba(124,58,237,0.5); }
+.badge-name-input::placeholder { color: rgba(240,240,255,0.3); }
 
 /* New badge popup */
 .new-badge-banner {
@@ -752,7 +807,7 @@ header {
   border-bottom: none;
 }
 .speech-bubble .bubble-name {
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -760,7 +815,7 @@ header {
 }
 .speech-bubble .bubble-tag {
   display: inline-block;
-  font-size: 0.5rem;
+  font-size: 0.65rem;
   padding: 1px 6px;
   border-radius: 4px;
   margin-top: 4px;
@@ -847,7 +902,7 @@ header {
 .lb-emoji { font-size: 1.2rem; flex-shrink: 0; }
 .lb-name { flex: 1; font-weight: 700; font-size: 0.85rem; }
 .lb-grade-tag {
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   color: var(--muted);
   background: rgba(255,255,255,0.06);
   padding: 2px 7px;
@@ -871,7 +926,7 @@ header {
 
 /* Grade card top player badge */
 .grade-card .top-player {
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   color: var(--gold);
   font-weight: 800;
   margin-top: 5px;
@@ -919,7 +974,7 @@ header {
   border-radius: 7px;
   color: white;
   font-size: 1.1rem;
-  width: 32px; height: 32px;
+  width: 44px; height: 44px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -927,7 +982,7 @@ header {
 }
 .hof-close:hover { background: rgba(255,255,255,0.14); }
 .hof-section-title {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--muted);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1104,8 +1159,8 @@ header {
     <div class="home-section-header">
       <div class="home-section-title">🏫 School Top 3</div>
       <span>
-        <span class="home-section-link" onclick="openAwards()" style="margin-right:12px">🏅 Awards</span>
-        <span class="home-section-link" onclick="openHOF()">Hall of Fame →</span>
+        <button class="home-section-link" onclick="openAwards()" style="margin-right:12px;border:none;background:none;padding:0;font-family:inherit">🏅 Awards</button>
+        <button class="home-section-link" onclick="openHOF()" style="border:none;background:none;padding:0;font-family:inherit">Hall of Fame →</button>
       </span>
     </div>
     <div class="card" style="padding:12px">
@@ -1117,6 +1172,7 @@ header {
   <div class="home-section">
     <div class="home-section-header">
       <div class="home-section-title">🎳 Pick Your Grade</div>
+      <button class="home-section-link" onclick="showBadges()" style="border:none;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.2);border-radius:999px;padding:5px 14px;font-family:inherit;cursor:pointer;color:var(--gold);font-size:0.78rem;font-weight:800">🏅 Badges</button>
     </div>
     <div class="grade-grid" id="grade-grid"></div>
   </div>
@@ -1142,26 +1198,26 @@ header {
   <div class="td-section">
     <div class="td-section-title">⚡ Quick Actions</div>
     <div class="td-action-grid">
-      <div class="td-action" onclick="teacherResetClass()">
+      <button class="td-action" type="button" onclick="teacherResetClass()">
         <div class="td-icon">🔄</div>
         <div class="td-label">Reset for Next Class</div>
         <div class="td-desc">Clear all scores</div>
-      </div>
-      <div class="td-action" onclick="openAwards()">
+      </button>
+      <button class="td-action" type="button" onclick="openAwards()">
         <div class="td-icon">🏅</div>
         <div class="td-label">View Awards</div>
         <div class="td-desc">End-of-unit ceremony</div>
-      </div>
-      <div class="td-action" onclick="printK2Sheets()">
+      </button>
+      <button class="td-action" type="button" onclick="printK2Sheets()">
         <div class="td-icon">🖨️</div>
         <div class="td-label">Print K-2 Sheets</div>
         <div class="td-desc">Printable score sheets</div>
-      </div>
-      <div class="td-action" onclick="teacherShowPINInfo()">
+      </button>
+      <button class="td-action" type="button" onclick="teacherShowPINInfo()">
         <div class="td-icon">🔑</div>
         <div class="td-label">PIN Info</div>
         <div class="td-desc">How to change your PIN</div>
-      </div>
+      </button>
     </div>
   </div>
 
@@ -1186,16 +1242,16 @@ header {
   <div class="td-section">
     <div class="td-section-title" style="color:var(--red)">⚠️ Danger Zone</div>
     <div class="td-action-grid">
-      <div class="td-action danger" onclick="teacherClearGrade()">
+      <button class="td-action danger" type="button" onclick="teacherClearGrade()">
         <div class="td-icon">🗑️</div>
         <div class="td-label">Clear by Grade</div>
         <div class="td-desc">Delete one grade's data</div>
-      </div>
-      <div class="td-action danger" onclick="teacherNukeAll()">
+      </button>
+      <button class="td-action danger" type="button" onclick="teacherNukeAll()">
         <div class="td-icon">💣</div>
         <div class="td-label">Delete ALL Data</div>
         <div class="td-desc">Erase everything</div>
-      </div>
+      </button>
     </div>
   </div>
 </div>
@@ -1212,7 +1268,7 @@ header {
   </div>
   <div id="welcome-back-area"></div>
   <div class="card">
-    <label style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:6px">Your Name</label>
+    <label for="player-name" style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:6px">Your Name</label>
     <input class="name-input mb-md" id="player-name" type="text" maxlength="18" placeholder="Type your name..." autocomplete="off">
     <label style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:6px">Pick Your Emoji</label>
     <div class="emoji-grid" id="emoji-grid"></div>
@@ -1222,27 +1278,27 @@ header {
 
 <!-- ===== SCREEN: MODE SELECT ===== -->
 <div class="screen" id="screen-mode">
-  <button class="back-link" onclick="goBackToSetup()">← Back</button>
+  <button class="back-link" onclick="goBackToSetup()">← Back to Setup</button>
   <div class="text-center mb-lg">
     <div class="setup-title heading mb-sm">How Are You Playing?</div>
     <p class="subtext">Solo, with friends, or in teams?</p>
   </div>
   <div class="mode-cards">
-    <div class="mode-card" onclick="selectMode('solo')">
+    <button class="mode-card" type="button" onclick="selectMode('solo')">
       <span class="mode-emoji">🎳</span>
       <div class="mode-name">Solo</div>
       <div class="mode-desc">Just you! Practice or play a full game.</div>
-    </div>
-    <div class="mode-card" onclick="selectMode('party')">
+    </button>
+    <button class="mode-card" type="button" onclick="selectMode('party')">
       <span class="mode-emoji">🎉</span>
       <div class="mode-name">Party</div>
       <div class="mode-desc">2–6+ friends, take turns on one device.</div>
-    </div>
-    <div class="mode-card" onclick="selectMode('team')">
+    </button>
+    <button class="mode-card" type="button" onclick="selectMode('team')">
       <span class="mode-emoji">⚔️</span>
       <div class="mode-name">Teams</div>
       <div class="mode-desc">Team A vs Team B. Combined scores!</div>
-    </div>
+    </button>
   </div>
   <div style="margin-top:16px">
     <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--muted);font-size:0.82rem;font-weight:700">
@@ -1303,6 +1359,42 @@ header {
 <!-- ===== SCREEN: GAME OVER ===== -->
 <div class="screen" id="screen-gameover">
   <div id="gameover-content"></div>
+</div>
+
+<!-- ===== SCREEN: BADGES GALLERY ===== -->
+<div class="screen" id="screen-badges">
+  <button class="back-link" onclick="goHome()">← Back to Home</button>
+  <div class="text-center mb-lg">
+    <div class="setup-title heading mb-sm">🏅 Badge Collection</div>
+    <p class="subtext">17 badges to unlock — how many can you get?</p>
+  </div>
+  <div class="badge-gallery-grid" id="badge-gallery-grid"></div>
+</div>
+
+<!-- Inline confirmation modal — replaces browser confirm() and alert() -->
+<div id="sz-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9999;align-items:center;justify-content:center">
+  <div style="background:#161b22;border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:24px;max-width:340px;width:90%;font-family:'Nunito',sans-serif">
+    <p id="sz-modal-msg" style="color:#f0f0ff;margin:0 0 8px;font-size:1rem;line-height:1.5"></p>
+    <p id="sz-modal-sub" style="color:rgba(240,240,255,0.6);margin:0 0 20px;font-size:0.85rem;line-height:1.4"></p>
+    <div id="sz-modal-input-wrap" style="display:none;margin-bottom:16px">
+      <select id="sz-modal-select" style="width:100%;padding:10px 12px;background:#0d1117;border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:#f0f0ff;font-family:'Nunito',sans-serif;font-size:1rem">
+        <option value="">-- Select Grade --</option>
+        <option value="K">Kindergarten (K)</option>
+        <option value="1">1st Grade</option>
+        <option value="2">2nd Grade</option>
+        <option value="3">3rd Grade</option>
+        <option value="4">4th Grade</option>
+        <option value="5">5th Grade</option>
+        <option value="6">6th Grade</option>
+        <option value="7">7th Grade</option>
+        <option value="8">8th Grade</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button id="sz-modal-cancel" type="button" style="padding:8px 18px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:rgba(240,240,255,0.7);font-family:'Nunito',sans-serif;font-size:0.9rem;cursor:pointer">Cancel</button>
+      <button id="sz-modal-ok" type="button" style="padding:8px 18px;border-radius:10px;border:none;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-family:'Nunito',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer">Confirm</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1403,7 +1495,11 @@ const EMOJIS = [
   '💣','🎯','🏴‍☠️','👑','🤘','💎','🌪️','☄️',
   '🦁','🐯','🦊','🦖','🐍','🦂','🕷️','🗡️',
   '🎸','🏆','💪','🚀','🌊','🎳','🦃','🤖',
-  '👾','🛸','🧊','🃏','♠️','🔱','⚔️','🧨'
+  '👾','🛸','🧊','🃏','♠️','🔱','⚔️','🧨',
+  '🐲','🦄','🐢','🐙','🦋','🐝','🐬','🦥',
+  '🦔','🐿️','🦩','🦜','🐸','🦭','🐊','🦏',
+  '🦛','🐘','🦓','🦒','🎮','🎲','🎨','⭐',
+  '🌈','💥','🥋','🥊','🏹','🛹'
 ];
 
 // ===== MASCOT TEACHING CONTENT =====
@@ -1570,9 +1666,15 @@ function buildGradeGrid() {
       <div class="name">${g.label}</div>
       <div class="desc">${g.desc}</div>
       <div class="badge" style="background:${g.badgeBg};color:${g.badgeColor};border:1px solid ${g.badgeColor}33">${g.badge}</div>
-      ${top ? `<div class="top-player">👑 ${top.emoji || ''} ${top.name}: ${top.score}</div>` : ''}
+      ${top ? `<div class="top-player">👑 ${top.emoji || ''} ${escapeHtml(top.name)}: ${top.score}</div>` : ''}
     `;
     card.onclick = () => selectGrade(g);
+    // Keyboard accessibility — allow Enter/Space to select a grade card
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectGrade(g); }
+    });
     grid.appendChild(card);
   });
 }
@@ -1644,7 +1746,7 @@ function showWelcomeBack(name) {
 
     if (pb || anyBest || playerGames.length > 0) {
       let html = `<div class="welcome-back">`;
-      html += `<div class="wb-name">Welcome back, ${name}! 👋</div>`;
+      html += `<div class="wb-name">Welcome back, ${escapeHtml(name)}! 👋</div>`;
 
       if (pb) {
         html += `<div class="wb-stat">Your best in ${grade.label}: <span class="wb-best">${pb.score}</span></div>`;
@@ -1679,9 +1781,7 @@ function goBackToMode() {
 
 // Quit active game with confirmation
 function confirmQuit() {
-  if (confirm('Quit this game? Your progress will be lost.')) {
-    goHome();
-  }
+  szModal('Quit this game?', 'Your progress will be lost.', function() { goHome(); }, { danger: true, okLabel: 'Quit' });
 }
 
 // ===== EMOJI GRID BUILDER =====
@@ -1801,7 +1901,7 @@ function renderPlayerList() {
     }
     row.innerHTML = `
       <span class="p-emoji">${p.emoji}</span>
-      <span class="p-name">${p.name}${state.mode === 'team' ? ` <span style="font-size:0.6rem;color:${p.team==='A'?'var(--blue)':'var(--red)'}">(Team ${p.team})</span>` : ''}</span>
+      <span class="p-name">${escapeHtml(p.name)}${state.mode === 'team' ? ` <span style="font-size:0.6rem;color:${p.team==='A'?'var(--blue)':'var(--red)'}">(Team ${p.team})</span>` : ''}</span>
       ${i > 0 ? `<button class="p-remove" onclick="removePlayer(${i})">✕</button>` : ''}
     `;
     list.appendChild(row);
@@ -1943,19 +2043,13 @@ function renderTurnBanner() {
   const gs = currentGS();
   const g = state.grade;
 
-  let frameLabel = '';
-  if (g.mode === 'frames') {
-    frameLabel = `Frame ${gs.currentFrame + 1} of ${g.numFrames} · Throw ${gs.currentThrow + 1}`;
-  } else if (g.mode === 'twoThrow') {
-    frameLabel = `Frame ${gs.round} of ${g.maxFrames} · Throw ${gs.throwNum}`;
-  } else {
-    frameLabel = `Round ${gs.round} of ${g.maxRounds}`;
-  }
+  // All grades use frame-based scoring
+  const frameLabel = `Frame ${gs.currentFrame + 1} of ${g.numFrames} · Throw ${gs.currentThrow + 1}`;
 
   area.innerHTML = `
     <div class="turn-banner">
       <div class="turn-info">
-        <h3>${p.emoji} ${p.name}'s Turn!</h3>
+        <h3>${p.emoji} ${escapeHtml(p.name)}'s Turn!</h3>
         <p>${frameLabel}</p>
       </div>
       <div class="turn-score">
@@ -1972,17 +2066,15 @@ function renderStats() {
   const gs = currentGS();
   const g = state.grade;
 
-  let roundVal = 0;
-  if (g.mode === 'frames') roundVal = gs.currentFrame;
-  else if (g.mode === 'twoThrow') roundVal = gs.round - 1;
-  else roundVal = gs.round - 1;
+  // All grades use frame-based scoring
+  const roundVal = gs.currentFrame;
 
   area.innerHTML = `
     <div class="stats-row">
       <div class="stat-card">
-        <div class="stat-icon">${g.mode === 'frames' ? '📊' : '🎳'}</div>
+        <div class="stat-icon">📊</div>
         <div class="stat-val">${roundVal}</div>
-        <div class="stat-label">${g.mode === 'frames' ? 'Frames' : 'Rounds'}</div>
+        <div class="stat-label">Frames</div>
       </div>
       <div class="stat-card">
         <div class="stat-icon">⚡</div>
@@ -2003,84 +2095,10 @@ function renderScorecard() {
   const area = document.getElementById('scorecard-area');
   const g = state.grade;
 
-  // Only show scorecard for frame-based and twoThrow modes
-  if (g.mode === 'yesno' || g.mode === 'count') {
-    // Show simple history instead
-    area.innerHTML = renderSimpleHistory();
-    return;
-  }
-
-  if (g.mode === 'twoThrow') {
-    area.innerHTML = renderTwoThrowCard();
-    return;
-  }
-
-  // Frame-based scorecard
+  // All grades use frame-based scorecard
   area.innerHTML = renderFrameScorecard();
 }
 
-function renderSimpleHistory() {
-  const gs = currentGS();
-  if (!gs.history.length) return '';
-  let items = gs.history.map(h => {
-    let cls = h.isStrike ? 'strike' : '';
-    return `<span style="display:inline-block;padding:4px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;background:${h.isStrike ? 'rgba(251,191,36,0.12)' : 'rgba(255,255,255,0.05)'};color:${h.isStrike ? 'var(--gold)' : 'var(--muted)'};margin:3px">${h.label}</span>`;
-  }).join('');
-  return `<div class="card"><div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px">📜 History</div><div>${items}</div></div>`;
-}
-
-function renderTwoThrowCard() {
-  const gs = currentGS();
-  const g = state.grade;
-  const n = g.maxFrames;
-
-  // Build a simple frame display
-  let cols = Math.min(n, 10);
-  let html = `<div class="card"><div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px">📊 Scorecard</div>`;
-  html += `<div class="scorecard"><div class="frame-row" style="grid-template-columns:repeat(${cols},1fr)">`;
-
-  // Build frames from history
-  for (let i = 0; i < n; i++) {
-    const frameIdx = i;
-    const frameHistory = gs.history.filter(h => h.frame === frameIdx);
-    const isCurrent = i === gs.round - 1 && !gs.done;
-    const isDone = frameHistory.length > 0 && (frameHistory[0].isStrike || frameHistory.length >= 1 && frameHistory[0].done);
-
-    let t1 = '—', t2 = '—';
-    let t1cls = '', t2cls = '';
-    let frameScore = '';
-
-    if (frameHistory.length > 0) {
-      const fh = frameHistory[0];
-      if (fh.isStrike) {
-        t1 = '🎳'; t1cls = 'strike';
-        t2 = ''; // no second throw needed
-        frameScore = fh.total !== undefined ? fh.total : '';
-      } else {
-        t1 = fh.t1;
-        if (fh.t2 !== undefined) {
-          if (fh.isSpare) { t2 = '/'; t2cls = 'spare'; }
-          else t2 = fh.t2;
-          frameScore = fh.total !== undefined ? fh.total : '';
-        }
-      }
-    }
-
-    html += `<div class="frame-box ${isCurrent ? 'current' : ''} ${isDone ? 'done' : ''}">
-      <div class="frame-num">F${i+1}</div>
-      <div class="throw-boxes">
-        <div class="throw-box ${t1cls}">${t1}</div>
-        <div class="throw-box ${t2cls}">${t2}</div>
-      </div>
-      ${frameScore !== '' ? `<div class="frame-score">${frameScore}</div>` : ''}
-    </div>`;
-  }
-
-  html += '</div></div>';
-  html += `<div style="text-align:right;margin-top:8px;font-family:'Fredoka One',cursive;color:var(--muted);font-size:0.85rem">Total: <span style="color:var(--gold)">${gs.score}</span></div>`;
-  html += '</div>';
-  return html;
-}
 
 function renderFrameScorecard() {
   const gs = currentGS();
@@ -2111,11 +2129,29 @@ function renderFrameScorecard() {
           else if (val === 0) val = '-';
         } else {
           // 10th frame
-          if (val === (g.maxPins || 10)) { cls += ' strike'; val = '🎳'; }
-          else if (t === 1 && frames[i].throws[0] !== (g.maxPins || 10) && f.throws[0] + f.throws[1] === (g.maxPins || 10)) {
+          const maxP = g.maxPins || 10;
+          // Throw 0 is always a strike if it knocked all pins
+          // Throw 1 is a strike only if throw 0 was also a strike (pins were reset to full rack)
+          // Throw 2 is a strike only if pins were reset (either from throw-0 strike then throw-1 strike, or throw-1 spare)
+          const throw0 = f.throws[0];
+          const throw1 = f.throws[1];
+          if (t === 0 && val === maxP) {
+            cls += ' strike'; val = '🎳';
+          } else if (t === 1 && val === maxP && throw0 === maxP) {
+            // Second throw was all-pins but only because throw 0 was a strike (pins reset)
+            cls += ' strike'; val = '🎳';
+          } else if (t === 1 && throw0 !== maxP && throw0 + val === maxP) {
+            // Spare: throw 0 was not a strike, but throw 0 + throw 1 = all pins
             cls += ' spare'; val = '/';
+          } else if (t === 2 && val === maxP) {
+            // Third throw all-pins is always a strike
+            cls += ' strike'; val = '🎳';
+          } else if (t === 2 && throw0 === maxP && throw1 !== undefined && throw1 !== maxP && throw1 + val === maxP) {
+            // Spare on 3rd throw: strike on 1st, non-strike 2nd, and 2nd + 3rd = all pins
+            cls += ' spare'; val = '/';
+          } else if (val === 0) {
+            val = '-';
           }
-          else if (val === 0) val = '-';
         }
 
         throwsHtml += `<div class="${cls}">${val}</div>`;
@@ -2151,71 +2187,10 @@ function renderInput() {
     return;
   }
 
-  if (g.mode === 'yesno') renderYesNoInput(area);
-  else if (g.mode === 'count') renderCountInput(area);
-  else if (g.mode === 'twoThrow') renderTwoThrowInput(area);
-  else if (g.mode === 'frames') renderFrameInput(area);
+  // All grades use frame-based scoring
+  renderFrameInput(area);
 }
 
-// ===== KINDERGARTEN: YES/NO =====
-function renderYesNoInput(area) {
-  area.innerHTML = `
-    <div class="card">
-      <div style="font-family:'Fredoka One',cursive;font-size:0.95rem;margin-bottom:6px">🎳 Did you knock any pins down?</div>
-      <p class="subtext mb-md">Roll the ball down the lane and tell us what happened!</p>
-      <div class="yn-row">
-        <button class="yn-btn" onclick="submitYesNo(true)"><span>🎳</span>YES!</button>
-        <button class="yn-btn" onclick="submitYesNo(false)"><span>😅</span>Nope!</button>
-      </div>
-    </div>
-  `;
-}
-
-function submitYesNo(hit) {
-  const gs = currentGS();
-  const maxPins = state.grade.maxPins || 10;
-
-  if (hit) {
-    gs.strikes++;
-    gs.score += maxPins;
-    gs.streak++; gs.maxStreak = Math.max(gs.maxStreak, gs.streak);
-    gs.history.push({ label: `Round ${gs.round}: 🎳 Knocked them down!`, isStrike: true });
-    showCelebration('strike', 'STRIKE!', 'You knocked them ALL down! 🎉');
-    mascotReact('strike');
-  } else {
-    gs.streak = 0;
-    gs.history.push({ label: `Round ${gs.round}: 😅 Missed!`, isStrike: false });
-    mascotReact('gutter');
-  }
-
-  gs.round++;
-  if (gs.round > state.grade.maxRounds) {
-    gs.done = true;
-  }
-
-  afterThrow();
-}
-
-// ===== 1ST GRADE: COUNT PINS =====
-function renderCountInput(area) {
-  const gs = currentGS();
-  const max = state.grade.maxPins || 10;
-  let btns = '';
-  for (let i = 0; i <= max; i++) {
-    const label = i === max ? '🎳' : (i === 0 ? '0' : i);
-    btns += `<button class="pin-btn" data-val="${i}" onclick="selectPin(${i}, this, 'count')">${label}</button>`;
-  }
-
-  area.innerHTML = `
-    <div class="card">
-      <div style="font-family:'Fredoka One',cursive;font-size:0.95rem;margin-bottom:6px">🔢 How many pins did you knock down?</div>
-      <p class="subtext mb-md">Count the pins and tap the number!</p>
-      <div class="pin-grid" style="grid-template-columns:repeat(6,1fr)">${btns}</div>
-      <button class="btn" style="width:100%" id="submit-count" disabled onclick="submitCount()">Submit! 🎳</button>
-    </div>
-  `;
-  gs._sel = null;
-}
 
 function selectPin(val, btn, context) {
   const container = btn.parentElement;
@@ -2224,160 +2199,15 @@ function selectPin(val, btn, context) {
   const maxPins = state.grade.maxPins || 10;
   const gs = currentGS();
 
-  if (context === 'count') {
-    btn.classList.add(val === maxPins ? 'strike-sel' : 'selected');
-    gs._sel = val;
-    document.getElementById('submit-count').disabled = false;
-  } else if (context === 'twoThrow') {
-    const isStrike = gs.throwNum === 1 && val === maxPins;
-    const isSpare = gs.throwNum === 2 && (gs.throw1Val + val) === maxPins;
-    btn.classList.add(isStrike ? 'strike-sel' : isSpare ? 'spare-sel' : 'selected');
-    gs._sel = val;
-    document.getElementById('submit-two').disabled = false;
-  } else if (context === 'frame') {
-    const isStrike = gs.currentThrow === 0 && val === gs.pinsLeft && gs.pinsLeft === maxPins;
-    const isSpare = gs.currentThrow > 0 && val === gs.pinsLeft;
-    btn.classList.add(isStrike ? 'strike-sel' : isSpare ? 'spare-sel' : 'selected');
-    gs._sel = val;
-    document.getElementById('submit-frame').disabled = false;
-  }
+  // Only 'frame' context is used — all grades use frame-based scoring
+  const isStrike = gs.currentThrow === 0 && val === gs.pinsLeft && gs.pinsLeft === maxPins;
+  const isSpare = gs.currentThrow > 0 && val === gs.pinsLeft;
+  btn.classList.add(isStrike ? 'strike-sel' : isSpare ? 'spare-sel' : 'selected');
+  gs._sel = val;
+  document.getElementById('submit-frame').disabled = false;
 }
 
-function submitCount() {
-  const gs = currentGS();
-  const v = gs._sel;
-  if (v === null || v === undefined) return;
-
-  const maxPins = state.grade.maxPins || 10;
-  gs.score += v;
-
-  if (v === maxPins) {
-    gs.strikes++;
-    gs.streak++; gs.maxStreak = Math.max(gs.maxStreak, gs.streak);
-    gs.history.push({ label: `Round ${gs.round}: 🎳 All ${maxPins}!`, isStrike: true });
-    showCelebration('strike', 'ALL PINS!', `You knocked down all ${maxPins}! 🎉`);
-    mascotReact('strike');
-  } else {
-    gs.streak = 0;
-    gs.history.push({ label: `Round ${gs.round}: ${v} pin${v !== 1 ? 's' : ''}`, isStrike: false });
-    mascotReact(getPinCategory(v, maxPins));
-  }
-
-  gs.round++;
-  if (gs.round > state.grade.maxRounds) gs.done = true;
-  afterThrow();
-}
-
-// ===== 2ND/3RD GRADE: TWO THROWS =====
-function renderTwoThrowInput(area) {
-  const gs = currentGS();
-  const g = state.grade;
-  const maxPins = g.maxPins || 10;
-  const max = gs.throwNum === 1 ? maxPins : (maxPins - gs.throw1Val);
-
-  let btns = '';
-  for (let i = 0; i <= max; i++) {
-    let label = i;
-    if (i === maxPins && gs.throwNum === 1) label = '🎳';
-    else if (gs.throwNum === 2 && i === max && max > 0) label = `/${i}`;
-    else if (i === 0) label = '0';
-    btns += `<button class="pin-btn" data-val="${i}" onclick="selectPin(${i}, this, 'twoThrow')">${label}</button>`;
-  }
-
-  let info = '';
-  if (gs.throwNum === 1) {
-    info = g.teachTerms ? '⚡ Get ALL 10 = STRIKE!' : 'First throw — aim for all 10!';
-  } else {
-    info = g.teachTerms ? `🌊 Get remaining ${max} = SPARE!` : `Second throw — ${max} pins left!`;
-  }
-
-  // Show throw display
-  let throwDisplay = `
-    <div class="throw-display">
-      <div class="throw-ball ${gs.throw1Val !== null ? 'filled' : ''}">${gs.throw1Val !== null ? (gs.throw1Val === maxPins ? '🎳' : gs.throw1Val) : '?'}</div>
-      <div class="throw-plus">+</div>
-      <div class="throw-ball">${gs.throwNum === 2 && gs._sel !== null && gs._sel !== undefined ? gs._sel : '?'}</div>
-      ${gs.throw1Val !== null && gs.throwNum === 2 && gs._sel !== null ? `<div class="throw-total">= ${gs.throw1Val + (gs._sel || 0)}</div>` : ''}
-    </div>
-  `;
-
-  area.innerHTML = `
-    <div class="card">
-      <div style="font-family:'Fredoka One',cursive;font-size:0.95rem;margin-bottom:6px">🎳 Throw ${gs.throwNum}</div>
-      <p class="subtext mb-md">${info}</p>
-      ${throwDisplay}
-      <div class="pin-grid" style="grid-template-columns:repeat(6,1fr)">${btns}</div>
-      <button class="btn" style="width:100%" id="submit-two" disabled onclick="submitTwoThrow()">Submit Throw ${gs.throwNum}! 🎳</button>
-    </div>
-  `;
-  gs._sel = null;
-}
-
-function submitTwoThrow() {
-  const gs = currentGS();
-  const g = state.grade;
-  const v = gs._sel;
-  if (v === null || v === undefined) return;
-
-  const maxPins = g.maxPins || 10;
-
-  if (gs.throwNum === 1) {
-    gs.throw1Val = v;
-    if (v === maxPins) {
-      // Strike!
-      gs.strikes++;
-      gs.streak++; gs.maxStreak = Math.max(gs.maxStreak, gs.streak);
-      gs.score += maxPins;
-      gs.history.push({ frame: gs.round - 1, t1: v, isStrike: true, done: true, total: gs.score });
-      showCelebration('strike', 'STRIKE! ⚡', g.teachTerms
-        ? 'All 10 on the first throw — that\'s called a STRIKE!'
-        : 'All pins down on the first throw!');
-      mascotReact('strike');
-      gs.round++;
-      gs.throwNum = 1;
-      gs.throw1Val = null;
-      if (gs.round > g.maxFrames) gs.done = true;
-      afterThrow();
-    } else {
-      // Move to throw 2
-      gs.throwNum = 2;
-      gs._sel = null;
-      renderGame();
-    }
-  } else {
-    // Throw 2
-    const total = gs.throw1Val + v;
-    const isSpare = total === maxPins;
-
-    if (isSpare) {
-      gs.spares++;
-      gs.streak = 0;
-      showCelebration('spare', 'SPARE! 🌊', g.teachTerms
-        ? 'You got the rest on throw 2 — that\'s a SPARE!'
-        : 'Cleared all the remaining pins!');
-      mascotReact('spare');
-    } else {
-      gs.streak = 0;
-      mascotReact(getPinCategory(v, maxPins - gs.throw1Val));
-    }
-
-    gs.score += total;
-    gs.history.push({
-      frame: gs.round - 1,
-      t1: gs.throw1Val, t2: v,
-      isSpare, done: true,
-      total: gs.score
-    });
-
-    gs.round++;
-    gs.throwNum = 1;
-    gs.throw1Val = null;
-    if (gs.round > g.maxFrames) gs.done = true;
-    afterThrow();
-  }
-}
-
-// ===== 4TH-8TH GRADE: FULL FRAME SCORING =====
+// ===== FRAME SCORING =====
 function renderFrameInput(area) {
   const gs = currentGS();
   const g = state.grade;
@@ -2455,7 +2285,6 @@ function submitFrame() {
         mascotReact('spare');
       } else {
         gs.streak = 0;
-        frame.done = true;
         mascotReact(v === 0 ? 'gutter' : getPinCategory(v, gs.pinsLeft));
         if (!frame.strike && !frame.spare) mascotReact('openFrame');
       }
@@ -2719,14 +2548,10 @@ function afterThrow() {
 
 function isFrameComplete() {
   const gs = currentGS();
-  const g = state.grade;
-
-  if (g.mode === 'yesno' || g.mode === 'count') return true; // Always 1 input per round
-  if (g.mode === 'twoThrow') return gs.throwNum === 1; // Reset to 1 means frame just ended
-  if (g.mode === 'frames') {
-    return gs.currentThrow === 0 && gs.currentFrame > 0;
-  }
-  return false;
+  // All grades use frame-based scoring
+  // A frame is complete when currentThrow reset to 0 AND the previous frame is marked done
+  // This correctly handles frame 0 strikes: after advanceFrame(), currentFrame=1 and frames[0].done=true
+  return gs.currentThrow === 0 && gs.currentFrame > 0 && gs.frames[gs.currentFrame - 1].done;
 }
 
 function advanceToNextPlayer() {
@@ -2765,7 +2590,7 @@ function showGameOver() {
       <div class="gameover-card mb-md">
         <div style="font-size:2.5rem;margin-bottom:8px">🎳</div>
         <h2 class="heading">Game Over!</h2>
-        <p class="subtext mb-sm">Great game, ${p.name}!</p>
+        <p class="subtext mb-sm">Great game, ${escapeHtml(p.name)}!</p>
         <div class="final-score">${gs.score}</div>
         <p class="subtext">points</p>
       </div>
@@ -2791,7 +2616,7 @@ function showGameOver() {
       podiumHtml += `
         <div class="podium-spot ${places[i]}">
           <div class="podium-emoji">${p.emoji}</div>
-          <div class="podium-name">${p.name}</div>
+          <div class="podium-name">${escapeHtml(p.name)}</div>
           <div class="podium-score">${p.gameState.score}</div>
           <div class="podium-rank">${medals[i]}</div>
         </div>
@@ -2839,7 +2664,7 @@ function showGameOver() {
     sorted.forEach((p, i) => {
       tableHtml += `<tr>
         <td>${i + 1}</td>
-        <td>${p.emoji} ${p.name}</td>
+        <td>${p.emoji} ${escapeHtml(p.name)}</td>
         ${state.mode === 'team' ? `<td style="color:${p.team==='A'?'var(--blue)':'var(--red)'}">${p.team}</td>` : ''}
         <td style="font-family:'Fredoka One',cursive;color:var(--gold)">${p.gameState.score}</td>
         <td>${p.gameState.strikes} ⚡</td>
@@ -2852,7 +2677,7 @@ function showGameOver() {
       <div class="gameover-card mb-md">
         <div style="font-size:2.5rem;margin-bottom:8px">🏆</div>
         <h2 class="heading">Game Over!</h2>
-        <p class="subtext">${sorted[0].emoji} ${sorted[0].name} wins with ${sorted[0].gameState.score} points!</p>
+        <p class="subtext">${sorted[0].emoji} ${escapeHtml(sorted[0].name)} wins with ${sorted[0].gameState.score} points!</p>
       </div>
       ${podiumHtml}
       ${teamHtml}
@@ -2869,7 +2694,7 @@ function showGameOver() {
                 badgeHtml += `<div class="new-badge-banner">
                   <div class="nbb-emoji">${badge.emoji}</div>
                   <div class="nbb-text">
-                    <div class="nbb-title">${p.emoji} ${p.name}: ${badge.name}!</div>
+                    <div class="nbb-title">${p.emoji} ${escapeHtml(p.name)}: ${badge.name}!</div>
                     <div class="nbb-desc">${badge.desc}</div>
                   </div>
                 </div>`;
@@ -3387,6 +3212,26 @@ function renderGameOverBadges(playerName, grade, gs) {
   return html;
 }
 
+// ===== BADGES GALLERY SCREEN =====
+
+// Navigate to the badges screen and render the gallery
+function showBadges() {
+  showScreen('badges');
+  renderBadgeGallery();
+}
+
+// Render all 17 badges as goals — no name lookup, just show everything they can unlock
+function renderBadgeGallery() {
+  const grid = document.getElementById('badge-gallery-grid');
+  grid.innerHTML = ACHIEVEMENTS.map(badge =>
+    `<div class="badge-item-full">
+      <span class="big-emoji">${badge.emoji}</span>
+      <div class="bg-name">${badge.name}</div>
+      <div class="bg-how">${badge.desc}</div>
+    </div>`
+  ).join('');
+}
+
 // ===== AWARDS PAGE (end-of-unit, projectable) =====
 function openAwards() {
   const list = document.getElementById('awards-list');
@@ -3592,7 +3437,7 @@ function buildHomeLeaderboard() {
       <div class="lb-row">
         <div class="lb-rank ${rankClasses[i] || ''}">${rankEmojis[i] || (i + 1)}</div>
         <div class="lb-emoji">${e.emoji || '🎳'}</div>
-        <div class="lb-name">${e.name}</div>
+        <div class="lb-name">${escapeHtml(e.name)}</div>
         <div class="lb-grade-tag">${e.gradeLabel || e.grade}</div>
         <div class="lb-score">${e.score}</div>
       </div>
@@ -3624,7 +3469,7 @@ function buildHomeLeaderboard() {
         <div class="lb-row">
           <div class="lb-rank ${rankClasses[i] || ''}">${rankEmojis[i] || (i + 1)}</div>
           <div class="lb-emoji">${e.emoji || '🎳'}</div>
-          <div class="lb-name">${e.name}</div>
+          <div class="lb-name">${escapeHtml(e.name)}</div>
           <div class="lb-score">${e.score}</div>
         </div>
       `;
@@ -3661,7 +3506,7 @@ function openHOF() {
         <div class="lb-row" style="${i < 3 ? 'background:rgba(251,191,36,0.06);' : ''}">
           <div class="lb-rank ${rankClasses[i] || ''}">${rankEmojis[i] || (i + 1)}</div>
           <div class="lb-emoji">${e.emoji || '🎳'}</div>
-          <div class="lb-name">${e.name}</div>
+          <div class="lb-name">${escapeHtml(e.name)}</div>
           <div class="lb-grade-tag">${e.gradeLabel || e.grade}</div>
           <div class="lb-score">${e.score}</div>
         </div>
@@ -3868,111 +3713,106 @@ function renderPlayerMgmt() {
   container.innerHTML = list.map(p => `
     <div class="player-mgmt-row">
       <span>${p.emoji}</span>
-      <span class="pm-name">${p.name}</span>
+      <span class="pm-name">${escapeHtml(p.name)}</span>
       <span class="pm-stat">${p.games} games · Best: ${p.bestScore}</span>
-      <button class="pm-del" onclick="teacherDeletePlayer('${p.name.replace(/'/g, "\\'")}')">🗑️</button>
+      <button class="pm-del" data-pname="${escapeHtml(p.name)}" onclick="teacherDeletePlayer(this.dataset.pname)">🗑️</button>
     </div>
   `).join('');
 }
 
 // Delete a specific player's data
 function teacherDeletePlayer(name) {
-  if (!confirm(`Delete ALL data for "${name}"? This removes their scores, personal bests, and badges.`)) return;
+  szModal('Delete all data for "' + name + '"?', 'This removes their scores, personal bests, and badges. Cannot be undone.', function() {
+    const nameLower = name.toLowerCase();
 
-  const nameLower = name.toLowerCase();
+    // Remove from games
+    try {
+      let games = JSON.parse(localStorage.getItem('sz_v2_games') || '[]');
+      games = games.filter(g => g.name.toLowerCase() !== nameLower);
+      localStorage.setItem('sz_v2_games', JSON.stringify(games));
+    } catch (e) {}
 
-  // Remove from games
-  try {
-    let games = JSON.parse(localStorage.getItem('sz_v2_games') || '[]');
-    games = games.filter(g => g.name.toLowerCase() !== nameLower);
-    localStorage.setItem('sz_v2_games', JSON.stringify(games));
-  } catch (e) {}
+    // Remove from leaderboard
+    try {
+      const lb = JSON.parse(localStorage.getItem('sz_v2_lb') || '{}');
+      Object.keys(lb).forEach(key => {
+        if (key.toLowerCase().includes(nameLower)) delete lb[key];
+      });
+      localStorage.setItem('sz_v2_lb', JSON.stringify(lb));
+    } catch (e) {}
 
-  // Remove from leaderboard
-  try {
-    const lb = JSON.parse(localStorage.getItem('sz_v2_lb') || '{}');
-    Object.keys(lb).forEach(key => {
-      if (key.toLowerCase().includes(nameLower)) delete lb[key];
-    });
-    localStorage.setItem('sz_v2_lb', JSON.stringify(lb));
-  } catch (e) {}
+    // Remove badges
+    try {
+      const badges = JSON.parse(localStorage.getItem('sz_v2_badges') || '{}');
+      delete badges[nameLower];
+      localStorage.setItem('sz_v2_badges', JSON.stringify(badges));
+    } catch (e) {}
 
-  // Remove badges
-  try {
-    const badges = JSON.parse(localStorage.getItem('sz_v2_badges') || '{}');
-    delete badges[nameLower];
-    localStorage.setItem('sz_v2_badges', JSON.stringify(badges));
-  } catch (e) {}
-
-  // Refresh
-  renderTeacherStats();
-  renderPlayerMgmt();
+    // Refresh
+    renderTeacherStats();
+    renderPlayerMgmt();
+  }, { danger: true, okLabel: 'Delete' });
+  return; // function exits here; callback handles the rest
 }
 
 // Reset for next class (clear all scores)
 function teacherResetClass() {
-  if (!confirm('Clear ALL scores and game data? This resets the leaderboard for the next class. Badges are kept.')) return;
-  if (!confirm('Are you sure? This cannot be undone.')) return;
-
-  localStorage.setItem('sz_v2_games', '[]');
-  localStorage.setItem('sz_v2_lb', '{}');
-
-  renderTeacherStats();
-  renderPlayerMgmt();
-  alert('All scores cleared! Badges preserved.');
+  szModal('Reset scores for next class?', 'Clears all scores, game data, and badges. This cannot be undone.', function() {
+    localStorage.setItem('sz_v2_games', '[]');
+    localStorage.removeItem('sz_v2_lb');
+    localStorage.removeItem('sz_v2_badges');
+    renderTeacherStats();
+    renderPlayerMgmt();
+    szModal('Done!', 'All scores and badges cleared.', null, { alertOnly: true, okLabel: 'OK' });
+  }, { danger: true, okLabel: 'Reset' });
 }
 
 // Clear by grade
 function teacherClearGrade() {
-  const grade = prompt('Which grade to clear? Enter: K, 1, 2, 3, 4, 5, 6, 7, or 8');
-  if (!grade) return;
-  const gradeId = grade.trim().toUpperCase() === 'K' ? 'K' : grade.trim();
-
-  if (!GRADES.find(g => g.id === gradeId)) {
-    alert('Invalid grade. Enter K, 1, 2, 3, 4, 5, 6, 7, or 8.');
-    return;
-  }
-
-  if (!confirm(`Delete all data for grade ${gradeId}?`)) return;
-
-  // Remove games for that grade
-  try {
-    let games = JSON.parse(localStorage.getItem('sz_v2_games') || '[]');
-    games = games.filter(g => g.grade !== gradeId);
-    localStorage.setItem('sz_v2_games', JSON.stringify(games));
-  } catch (e) {}
-
-  // Remove PBs for that grade
-  try {
-    const lb = JSON.parse(localStorage.getItem('sz_v2_lb') || '{}');
-    Object.keys(lb).forEach(key => {
-      if (key.endsWith('_' + gradeId)) delete lb[key];
-    });
-    localStorage.setItem('sz_v2_lb', JSON.stringify(lb));
-  } catch (e) {}
-
-  renderTeacherStats();
-  renderPlayerMgmt();
-  alert(`Grade ${gradeId} data cleared!`);
+  szModal('Clear data for one grade?', 'Select a grade to delete all their scores and badge data.', function(gradeVal) {
+    if (!gradeVal) { szModal('No grade selected.', '', null, { alertOnly: true, okLabel: 'OK' }); return; }
+    var gradeId = gradeVal.trim().toUpperCase() === 'K' ? 'K' : gradeVal.trim();
+    if (!GRADES.find(function(g) { return g.id === gradeId; })) {
+      szModal('Invalid grade.', 'Please select a valid grade from the list.', null, { alertOnly: true, okLabel: 'OK' });
+      return;
+    }
+    szModal('Delete all data for Grade ' + gradeId + '?', 'This cannot be undone.', function() {
+      var games = JSON.parse(localStorage.getItem('sz_v2_games') || '[]');
+      games = games.filter(function(gm) { return gm.grade !== gradeId; });
+      localStorage.setItem('sz_v2_games', JSON.stringify(games));
+      var badges = JSON.parse(localStorage.getItem('sz_v2_badges') || '{}');
+      Object.keys(badges).forEach(function(k) {
+        if (k.endsWith('_' + gradeId)) delete badges[k];
+      });
+      localStorage.setItem('sz_v2_badges', JSON.stringify(badges));
+      renderTeacherStats();
+      renderPlayerMgmt();
+      buildGradeGrid();
+      buildHomeLeaderboard();
+      szModal('Grade ' + gradeId + ' data cleared!', '', null, { alertOnly: true, okLabel: 'OK' });
+    }, { danger: true, okLabel: 'Delete Grade ' + gradeId });
+  }, { showSelect: true, okLabel: 'Next \u2192' });
 }
 
 // Nuclear option — delete everything
 function teacherNukeAll() {
-  if (!confirm('DELETE ALL DATA? Scores, badges, leaderboards — everything gone. This cannot be undone.')) return;
-  if (!confirm('FINAL WARNING: This erases ALL student data permanently. Continue?')) return;
-
-  localStorage.removeItem('sz_v2_games');
-  localStorage.removeItem('sz_v2_lb');
-  localStorage.removeItem('sz_v2_badges');
-
-  renderTeacherStats();
-  renderPlayerMgmt();
-  alert('All data deleted.');
+  szModal('DELETE ALL DATA?', 'Scores, badges, leaderboards \u2014 everything gone. This absolutely cannot be undone.', function() {
+    szModal('FINAL WARNING', 'This erases ALL student data permanently. Are you absolutely sure?', function() {
+      localStorage.removeItem('sz_v2_games');
+      localStorage.removeItem('sz_v2_badges');
+      localStorage.removeItem('sz_v2_lb');
+      renderTeacherStats();
+      renderPlayerMgmt();
+      buildGradeGrid();
+      buildHomeLeaderboard();
+      szModal('All data deleted.', '', null, { alertOnly: true, okLabel: 'OK' });
+    }, { danger: true, okLabel: 'YES, DELETE EVERYTHING' });
+  }, { danger: true, okLabel: 'Continue' });
 }
 
 // PIN info
 function teacherShowPINInfo() {
-  alert('Your master PIN is set in the code.\n\nTo change it:\n1. Open index.html in a text editor\n2. Find the line: const MASTER_PIN = \'1234\'\n3. Change 1234 to your own 4-digit code\n4. Save and re-deploy to Netlify\n\nCurrent PIN: ' + MASTER_PIN);
+  szModal('Changing Your PIN', 'Open index.html in a text editor. Find the line: const MASTER_PIN = \'1234\' \u2014 change 1234 to your own 4-digit code, save, and re-deploy to Netlify.', null, { alertOnly: true, okLabel: 'Got It' });
 }
 
 // K-2 Printable Score Sheets
@@ -3998,7 +3838,7 @@ function printK2Sheets() {
           </thead>
           <tbody>
             <tr>
-              <td><strong>${grade === 'Kindergarten' ? 'Yes/No' : 'Pins'}</strong></td>
+              <td><strong>${grade === 'Kindergarten' ? 'Frames' : 'Pins'}</strong></td>
               ${[1,2,3,4,5,6,7,8,9,10].map(() => '<td style="height:40px"></td>').join('')}
               <td style="height:40px"></td>
             </tr>
@@ -4026,6 +3866,53 @@ function printK2Sheets() {
   area.innerHTML = html;
   setTimeout(() => window.print(), 200);
 }
+
+// ===== UTILITY =====
+// Escape HTML special characters to prevent XSS when injecting user-supplied text into HTML attributes or content
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+// ===== INLINE MODAL (replaces browser alert/confirm/prompt) =====
+var _szModalOk = null;
+function szModal(msg, sub, onOk, opts) {
+  opts = opts || {};
+  document.getElementById('sz-modal-msg').textContent = msg;
+  document.getElementById('sz-modal-sub').textContent = sub || '';
+  var inputWrap = document.getElementById('sz-modal-input-wrap');
+  inputWrap.style.display = opts.showSelect ? 'block' : 'none';
+  if (opts.showSelect) document.getElementById('sz-modal-select').value = '';
+  var okBtn = document.getElementById('sz-modal-ok');
+  okBtn.textContent = opts.okLabel || 'Confirm';
+  okBtn.style.background = opts.danger ? 'linear-gradient(135deg,#ef4444,#dc2626)' : 'linear-gradient(135deg,#7c3aed,#ec4899)';
+  var cancelBtn = document.getElementById('sz-modal-cancel');
+  cancelBtn.style.display = opts.alertOnly ? 'none' : '';
+  _szModalOk = onOk || null;
+  var modal = document.getElementById('sz-modal');
+  modal.style.display = 'flex';
+  setTimeout(function() { (opts.showSelect ? document.getElementById('sz-modal-select') : okBtn).focus(); }, 50);
+}
+document.getElementById('sz-modal-ok').addEventListener('click', function() {
+  document.getElementById('sz-modal').style.display = 'none';
+  if (_szModalOk) {
+    var sel = document.getElementById('sz-modal-input-wrap').style.display !== 'none'
+      ? document.getElementById('sz-modal-select').value : null;
+    _szModalOk(sel);
+  }
+  _szModalOk = null;
+});
+document.getElementById('sz-modal-cancel').addEventListener('click', function() {
+  document.getElementById('sz-modal').style.display = 'none';
+  _szModalOk = null;
+});
+document.getElementById('sz-modal').addEventListener('click', function(e) {
+  if (e.target === this) { this.style.display = 'none'; _szModalOk = null; }
+});
 
 // ===== INIT =====
 buildGradeGrid();
